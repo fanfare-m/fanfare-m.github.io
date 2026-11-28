@@ -1,0 +1,41 @@
+# .github/workflows/sync-deploy.yml
+name: sync-deploy
+on:
+  schedule:
+    - cron: "0 */6 * * *"   # synchro Drive toutes les 6 h
+  workflow_dispatch:          # déclenchement manuel
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  build-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Install rclone
+        run: curl https://rclone.org/install.sh | sudo bash
+      
+      - name: Sync Google Drive → contenu/
+        run: |
+          rclone sync gdrive: ./contenu --drive-root-folder-id 1SDVqatgTJ34EhDo2yTRFiOzPwVOPwptz
+        env:
+          RCLONE_CONFIG_GDRIVE_TYPE: drive
+          RCLONE_CONFIG_GDRIVE_CLIENT_ID: ${{ secrets.GDRIVE_CLIENT_ID }}
+          RCLONE_CONFIG_GDRIVE_CLIENT_SECRET: ${{ secrets.GDRIVE_CLIENT_SECRET }}
+          RCLONE_CONFIG_GDRIVE_TOKEN: ${{ secrets.GDRIVE_TOKEN }}
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install && npm run build
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+      - uses: actions/deploy-pages@v4

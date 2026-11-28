@@ -1,0 +1,20 @@
+<!-- src/layouts/Layout.astro -->
+---
+const { titre } = Astro.props;
+---
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>{titre}</title>
+    <style>
+      body { font-family: sans-serif; max-width: 42em; margin: 2em auto; padding: 0 1em; line-height: 1.5; }
+      a { color: #06c; }
+      .couplet { margin: 1.2em 0; }
+      .nom { font-weight: bold; text-transform: uppercase; font-size: .85em; color: #666; }
+    </style>
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

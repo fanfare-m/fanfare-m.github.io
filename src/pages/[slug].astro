@@ -1,0 +1,29 @@
+<!-- src/pages/[slug].astro -->
+---
+import Layout from "../layouts/Layout.astro";
+import fs from "node:fs";
+import path from "node:path";
+import YAML from "yaml";
+
+export function getStaticPaths() {
+  return fs.readdirSync("contenu", { withFileTypes: true })
+    .filter(d => d.isDirectory())
+    .filter(d => fs.existsSync(path.join("contenu", d.name, "paroles.yml")))
+    .map(d => ({ params: { slug: d.name } }));
+}
+
+const { slug } = Astro.params;
+const yml = fs.readFileSync(path.join("contenu", slug, "paroles.yml"), "utf-8");
+const song = YAML.parse(yml).song;
+const titre = song.properties?.titles?.title?.[0]?.text ?? slug;
+---
+<Layout titre={titre}>
+  <p><a href={import.meta.env.BASE_URL}>← tous les morceaux</a></p>
+  <h1>{titre}</h1>
+  {song.lyrics.verse.map(v => (
+    <div class="couplet">
+      <div class="nom">{v.name}</div>
+      {v.lines.map(l => <div>{l}</div>)}
+    </div>
+  ))}
+</Layout>

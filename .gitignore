@@ -1,0 +1,5 @@
+# .gitignore
+node_modules/
+dist/
+.contenu/           # synchro locale éventuelle
+.env

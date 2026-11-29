@@ -1,6 +1,9 @@
 {
   "name": "fanfare-m",
   "type": "module",
+  "engines": {
+    "node": ">=26.13.1 <27"
+  },
   "scripts": {
     "dev": "astro dev",
     "dev:fixtures": "CONTENU_DIR=fixtures/contenu astro dev",

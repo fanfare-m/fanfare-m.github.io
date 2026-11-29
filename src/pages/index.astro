@@ -16,7 +16,7 @@ const dossiers = fs.readdirSync(CONTENU, { withFileTypes: true })
   .sort((a, b) => a.nom.localeCompare(b.nom, "fr"));
 ---
 <Layout titre="Paroles">
-  <h1>Morceaux</h1>
+  <h1>Répertoire - Fanfare M</h1>
   <ul>
     {dossiers.map(d => (
       <li>

@@ -11,22 +11,43 @@ const { titre } = Astro.props;
       *, *::before, *::after { box-sizing: border-box; }
       * { margin: 0; }
       html { -webkit-text-size-adjust: 100%; color-scheme: light dark; touch-action: pan-x pan-y; }
-      body { font-family: system-ui, sans-serif; line-height: 1.5; max-width: 40rem; margin-inline: auto; padding: 1rem; background: Canvas; color: CanvasText; }
+      body { font-family: system-ui, sans-serif; line-height: 1.5; max-width: 40rem; margin-inline: auto; padding: 1rem; background: var(--fond); color: var(--texte); }
       h1 { font-size: 1.5rem; line-height: 1.2; margin-block: 1rem; }
-      ul { padding-left: 1.25rem; }
+      ul { padding-left: 0; list-style: none; }
       li { padding-block: .25rem; }
       body { font-size: var(--taille, 1.125rem); }
       a { padding-block: .25rem; display: inline-block; }
 
+      /* Couleurs : clair standard ; sombre repris du thème VS Code « Dark Modern »
+         (editor.background, editor.foreground, textLink.foreground) */
+      :root {
+        --fond: light-dark(#ffffff, #1f1f1f);
+        --texte: light-dark(#1a1a1a, #cccccc);
+        --lien: light-dark(LinkText, #4daafc);
+        --lien-vu: light-dark(VisitedText, #4daafc);
+      }
+      a:link { color: var(--lien); }
+      a:visited { color: var(--lien-vu); }
+
       /* Paroles : une ligne vide entre strophes, retrait suspendu si un vers passe à la ligne */
-      .paroles { display: flex; flex-direction: column; gap: 1.5em; }
+      .paroles { display: flex; flex-direction: column; gap: 1em; }
       .strophe span { display: block; }
       .vers { padding-left: 1em; text-indent: -1em; }
       .refrain { font-weight: bold; }
-      .refrain .nom { font-style: italic; }
-      .fin { margin-top: 3em; padding-top: 1em; border-top: 1px solid color-mix(in srgb, CanvasText 20%, transparent); }
+      .refrain .nom { font-style: italic; text-transform: uppercase; font-size: .75em; letter-spacing: .05em; }
+      .fin { margin-top: 3em; padding-top: 1em; border-top: 1px solid color-mix(in srgb, var(--texte) 20%, transparent); }
       .fin h1 { font-size: 1.25em; margin-block: 0 .5rem; }
+
+      /* Thème : système par défaut, clair ou sombre forcé si choisi */
+      html[data-theme="light"] { color-scheme: light; }
+      html[data-theme="dark"] { color-scheme: dark; }
+      .theme { margin-top: 2em; font-size: .875rem; opacity: .7; }
+      .theme select { font: inherit; }
     </style>
+    <script is:inline>
+      // Thème mémorisé sur l'appareil, appliqué avant l'affichage pour éviter un flash
+      try { const t = localStorage.getItem("theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch {}
+    </script>
     <script is:inline>
       // Pincer à deux doigts : change la taille du texte (qui se réajuste à la largeur)
       // au lieu de zoomer la page. Taille mémorisée sur l'appareil.
@@ -60,5 +81,27 @@ const { titre } = Astro.props;
   </head>
   <body>
     <slot />
+    <label class="theme">Thème :
+      <select id="theme">
+        <option value="system">Système</option>
+        <option value="light">Clair</option>
+        <option value="dark">Sombre</option>
+      </select>
+    </label>
+    <script is:inline>
+      (() => {
+        const choix = document.getElementById("theme");
+        choix.value = document.documentElement.dataset.theme ?? "system";
+        choix.addEventListener("change", () => {
+          const racine = document.documentElement;
+          if (choix.value === "system") delete racine.dataset.theme;
+          else racine.dataset.theme = choix.value;
+          try {
+            if (choix.value === "system") localStorage.removeItem("theme");
+            else localStorage.setItem("theme", choix.value);
+          } catch {}
+        });
+      })();
+    </script>
   </body>
 </html>

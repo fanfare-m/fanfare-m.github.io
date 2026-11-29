@@ -1,0 +1,44 @@
+# Fixture : Traditionnel
+song:
+  properties:
+    titles:
+      title:
+        - text: "Auprès de ma blonde"
+  lyrics:
+    verse:
+      - name: Couplet 1
+        lines:
+          - "Dans les jardins d'mon père"
+          - "Les lilas sont fleuris"
+          - "Tous les oiseaux du monde"
+          - "Vienn'nt y faire leurs nids"
+      - name: Refrain
+        lines:
+          - "Auprès de ma blonde"
+          - "Qu'il fait bon, fait bon, fait bon"
+          - "Auprès de ma blonde"
+          - "Qu'il fait bon dormir"
+      - name: Couplet 2
+        lines:
+          - "La caill', la tourterelle"
+          - "Et la joli' perdrix"
+          - "Et ma joli' colombe"
+          - "Qui chante jour et nuit"
+      - name: Refrain
+        lines:
+          - "Auprès de ma blonde"
+          - "Qu'il fait bon, fait bon, fait bon"
+          - "Auprès de ma blonde"
+          - "Qu'il fait bon dormir"
+      - name: Couplet 3
+        lines:
+          - "Qui chante pour les filles"
+          - "Qui n'ont pas de mari"
+          - "Pour moi ne chante guère"
+          - "Car j'en ai un joli"
+      - name: Refrain
+        lines:
+          - "Auprès de ma blonde"
+          - "Qu'il fait bon, fait bon, fait bon"
+          - "Auprès de ma blonde"
+          - "Qu'il fait bon dormir"

@@ -4,12 +4,16 @@ import Layout from "../layouts/Layout.astro";
 import fs from "node:fs";
 import path from "node:path";
 
-const dossiers = fs.readdirSync("contenu", { withFileTypes: true })
+// Dossier de contenu : "contenu/" (synchro Drive) par défaut, surchargeable via CONTENU_DIR
+const CONTENU = process.env.CONTENU_DIR ?? "contenu";
+
+const dossiers = fs.readdirSync(CONTENU, { withFileTypes: true })
   .filter(d => d.isDirectory())
   .map(d => ({
     nom: d.name,
-    aYml: fs.existsSync(path.join("contenu", d.name, "paroles.yml")),
-  }));
+    aYml: fs.existsSync(path.join(CONTENU, d.name, "paroles.yml")),
+  }))
+  .sort((a, b) => a.nom.localeCompare(b.nom, "fr"));
 ---
 <Layout titre="Paroles">
   <h1>Morceaux</h1>

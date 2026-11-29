@@ -6,24 +6,44 @@ import path from "node:path";
 import YAML from "yaml";
 
 export function getStaticPaths() {
-  return fs.readdirSync("contenu", { withFileTypes: true })
+  // Dossier de contenu : "contenu/" (synchro Drive) par défaut, surchargeable via CONTENU_DIR.
+  // Défini ici : Astro isole getStaticPaths du reste du frontmatter.
+  const CONTENU = process.env.CONTENU_DIR ?? "contenu";
+  return fs.readdirSync(CONTENU, { withFileTypes: true })
     .filter(d => d.isDirectory())
-    .filter(d => fs.existsSync(path.join("contenu", d.name, "paroles.yml")))
-    .map(d => ({ params: { slug: d.name } }));
+    .map(d => path.join(CONTENU, d.name, "paroles.yml"))
+    .filter(fichier => fs.existsSync(fichier))
+    .map(fichier => ({ params: { slug: path.basename(path.dirname(fichier)) }, props: { fichier } }));
 }
 
 const { slug } = Astro.params;
-const yml = fs.readFileSync(path.join("contenu", slug, "paroles.yml"), "utf-8");
+const { fichier } = Astro.props;
+const yml = fs.readFileSync(fichier, "utf-8");
 const song = YAML.parse(yml).song;
 const titre = song.properties?.titles?.title?.[0]?.text ?? slug;
+
+// Strophes à afficher : couplets sans titre ; refrain titré, en entier la première fois
+// seulement (un refrain identique à un précédent n'affiche que son titre).
+const dejaVus = new Set();
+const strophes = song.lyrics.verse.map(v => {
+  const refrain = /refrain/i.test(v.name ?? "");
+  const cle = v.lines.join("\n");
+  const repete = refrain && dejaVus.has(cle);
+  if (refrain) dejaVus.add(cle);
+  return { refrain, nom: v.name, lignes: repete ? [] : v.lines };
+});
 ---
 <Layout titre={titre}>
-  <p><a href={import.meta.env.BASE_URL}>← tous les morceaux</a></p>
-  <h1>{titre}</h1>
-  {song.lyrics.verse.map(v => (
-    <div class="couplet">
-      <div class="nom">{v.name}</div>
-      {v.lines.map(l => <div>{l}</div>)}
-    </div>
-  ))}
+  <article class="paroles">
+    {strophes.map(s => (
+      <p class={s.refrain ? "strophe refrain" : "strophe"}>
+        {s.refrain && <span class="nom">{s.nom}</span>}
+        {s.lignes.map(l => <span class="vers">{l}</span>)}
+      </p>
+    ))}
+  </article>
+  <footer class="fin">
+    <h1>{titre}</h1>
+    <a href={import.meta.env.BASE_URL}>← Tous les morceaux</a>
+  </footer>
 </Layout>

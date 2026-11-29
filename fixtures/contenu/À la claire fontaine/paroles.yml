@@ -1,0 +1,58 @@
+# Fixture : Traditionnel
+song:
+  properties:
+    titles:
+      title:
+        - text: "À la claire fontaine"
+  lyrics:
+    verse:
+      - name: Couplet 1
+        lines:
+          - "À la claire fontaine"
+          - "M'en allant promener"
+          - "J'ai trouvé l'eau si belle"
+          - "Que je m'y suis baigné"
+      - name: Refrain
+        lines:
+          - "Il y a longtemps que je t'aime"
+          - "Jamais je ne t'oublierai"
+      - name: Couplet 2
+        lines:
+          - "Sous les feuilles d'un chêne"
+          - "Je me suis fait sécher"
+          - "Sur la plus haute branche"
+          - "Un rossignol chantait"
+      - name: Refrain
+        lines:
+          - "Il y a longtemps que je t'aime"
+          - "Jamais je ne t'oublierai"
+      - name: Couplet 3
+        lines:
+          - "Chante, rossignol, chante"
+          - "Toi qui as le cœur gai"
+          - "Tu as le cœur à rire"
+          - "Moi je l'ai à pleurer"
+      - name: Refrain
+        lines:
+          - "Il y a longtemps que je t'aime"
+          - "Jamais je ne t'oublierai"
+      - name: Couplet 4
+        lines:
+          - "J'ai perdu mon amie"
+          - "Sans l'avoir mérité"
+          - "Pour un bouquet de roses"
+          - "Que je lui refusai"
+      - name: Refrain
+        lines:
+          - "Il y a longtemps que je t'aime"
+          - "Jamais je ne t'oublierai"
+      - name: Couplet 5
+        lines:
+          - "Je voudrais que la rose"
+          - "Fût encore au rosier"
+          - "Et que ma douce amie"
+          - "Fût encore à m'aimer"
+      - name: Refrain
+        lines:
+          - "Il y a longtemps que je t'aime"
+          - "Jamais je ne t'oublierai"

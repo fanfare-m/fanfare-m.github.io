@@ -1,0 +1,30 @@
+# Fixture : Louis Bousquet (1914), domaine public depuis 2012
+song:
+  properties:
+    titles:
+      title:
+        - text: "La Madelon"
+  lyrics:
+    verse:
+      - name: Couplet 1
+        lines:
+          - "Pour le repos, le plaisir du militaire"
+          - "Il est là-bas à deux pas de la forêt"
+          - "Une maison aux murs tout couverts de lierre"
+          - "« Aux Tourlourous », c'est le nom du cabaret"
+          - "La servante est jeune et jolie"
+          - "Légère comme un papillon"
+          - "Comme son vin son œil pétille"
+          - "Nous l'appelons la Madelon"
+          - "Nous en rêvons la nuit, nous y pensons le jour"
+          - "Ce n'est que Madelon mais pour nous c'est l'amour"
+      - name: Refrain
+        lines:
+          - "Quand Madelon vient nous servir à boire"
+          - "Sous la tonnelle on frôle son jupon"
+          - "Et chacun lui raconte une histoire"
+          - "Une histoire à sa façon"
+          - "La Madelon pour nous n'est pas sévère"
+          - "Quand on lui prend la taille ou le menton"
+          - "Elle rit, c'est tout l'mal qu'elle sait faire"
+          - "Madelon, Madelon, Madelon !"

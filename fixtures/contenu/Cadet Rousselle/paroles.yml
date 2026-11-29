@@ -1,0 +1,38 @@
+# Fixture : Traditionnel
+song:
+  properties:
+    titles:
+      title:
+        - text: "Cadet Rousselle"
+  lyrics:
+    verse:
+      - name: Couplet 1
+        lines:
+          - "Cadet Rousselle a trois maisons"
+          - "Qui n'ont ni poutres ni chevrons"
+          - "C'est pour loger les hirondelles"
+          - "Que direz-vous d'Cadet Rousselle ?"
+      - name: Refrain
+        lines:
+          - "Ah ! Ah ! Ah ! Oui vraiment"
+          - "Cadet Rousselle est bon enfant"
+      - name: Couplet 2
+        lines:
+          - "Cadet Rousselle a trois habits"
+          - "Deux jaunes, l'autre en papier gris"
+          - "Il met celui-là quand il gèle"
+          - "Ou quand il pleut, ou quand il grêle"
+      - name: Refrain
+        lines:
+          - "Ah ! Ah ! Ah ! Oui vraiment"
+          - "Cadet Rousselle est bon enfant"
+      - name: Couplet 3
+        lines:
+          - "Cadet Rousselle a trois chapeaux"
+          - "Les deux ronds ne sont pas très beaux"
+          - "Et le troisième est à deux cornes"
+          - "De sa tête il a pris la forme"
+      - name: Refrain
+        lines:
+          - "Ah ! Ah ! Ah ! Oui vraiment"
+          - "Cadet Rousselle est bon enfant"

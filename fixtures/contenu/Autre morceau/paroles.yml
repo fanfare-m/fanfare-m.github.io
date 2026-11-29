@@ -1,0 +1,12 @@
+# Fixture de développement : deuxième morceau, pour tester la liste d'accueil
+song:
+  properties:
+    titles:
+      title:
+        - text: Autre morceau, avec un titre plus long pour voir le rendu
+  lyrics:
+    verse:
+      - name: Couplet
+        lines:
+          - Un couplet court
+          - Avec deux lignes seulement

@@ -1,0 +1,44 @@
+# Fixture : Claude Joseph Rouget de Lisle (1792), domaine public
+song:
+  properties:
+    titles:
+      title:
+        - text: "La Marseillaise"
+  lyrics:
+    verse:
+      - name: Couplet 1
+        lines:
+          - "Allons enfants de la Patrie"
+          - "Le jour de gloire est arrivé !"
+          - "Contre nous de la tyrannie"
+          - "L'étendard sanglant est levé"
+          - "L'étendard sanglant est levé"
+          - "Entendez-vous dans les campagnes"
+          - "Mugir ces féroces soldats ?"
+          - "Ils viennent jusque dans vos bras"
+          - "Égorger vos fils, vos compagnes !"
+      - name: Refrain
+        lines:
+          - "Aux armes, citoyens !"
+          - "Formez vos bataillons !"
+          - "Marchons, marchons !"
+          - "Qu'un sang impur"
+          - "Abreuve nos sillons !"
+      - name: Couplet 7
+        lines:
+          - "Nous entrerons dans la carrière"
+          - "Quand nos aînés n'y seront plus"
+          - "Nous y trouverons leur poussière"
+          - "Et la trace de leurs vertus"
+          - "Et la trace de leurs vertus"
+          - "Bien moins jaloux de leur survivre"
+          - "Que de partager leur cercueil"
+          - "Nous aurons le sublime orgueil"
+          - "De les venger ou de les suivre"
+      - name: Refrain
+        lines:
+          - "Aux armes, citoyens !"
+          - "Formez vos bataillons !"
+          - "Marchons, marchons !"
+          - "Qu'un sang impur"
+          - "Abreuve nos sillons !"

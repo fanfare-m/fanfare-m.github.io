@@ -1,5 +1,7 @@
 # .gitignore
 node_modules/
 dist/
-.contenu/           # synchro locale éventuelle
+/contenu/           # synchro Drive (racine seulement, pour ne pas ignorer fixtures/contenu/)
 .env
+.astro/
+apercu.html

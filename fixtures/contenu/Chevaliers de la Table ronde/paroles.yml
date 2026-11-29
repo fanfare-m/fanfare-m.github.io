@@ -1,0 +1,43 @@
+# Fixture : Traditionnel
+song:
+  properties:
+    titles:
+      title:
+        - text: "Chevaliers de la Table ronde"
+  lyrics:
+    verse:
+      - name: Couplet 1
+        lines:
+          - "Chevaliers de la Table ronde"
+          - "Goûtons voir si le vin est bon"
+          - "Goûtons voir, oui, oui, oui"
+          - "Goûtons voir, non, non, non"
+          - "Goûtons voir si le vin est bon"
+      - name: Couplet 2
+        lines:
+          - "S'il est bon, s'il est agréable"
+          - "J'en boirai jusqu'à mon plaisir"
+          - "J'en boirai, oui, oui, oui"
+          - "J'en boirai, non, non, non"
+          - "J'en boirai jusqu'à mon plaisir"
+      - name: Couplet 3
+        lines:
+          - "J'en boirai cinq à six bouteilles"
+          - "Et encore, ce n'est pas beaucoup"
+          - "Et encore, oui, oui, oui"
+          - "Et encore, non, non, non"
+          - "Et encore, ce n'est pas beaucoup"
+      - name: Couplet 4
+        lines:
+          - "Si je meurs, je veux qu'on m'enterre"
+          - "Dans une cave où il y a du bon vin"
+          - "Dans une cave, oui, oui, oui"
+          - "Dans une cave, non, non, non"
+          - "Dans une cave où il y a du bon vin"
+      - name: Couplet 5
+        lines:
+          - "Les deux pieds contre la muraille"
+          - "Et la tête sous le robinet"
+          - "Et la tête, oui, oui, oui"
+          - "Et la tête, non, non, non"
+          - "Et la tête sous le robinet"

@@ -1,0 +1,7 @@
+# Fixture de développement : pas de properties.titles, le titre doit retomber sur le nom du dossier
+song:
+  lyrics:
+    verse:
+      - name: Couplet
+        lines:
+          - Ce morceau n'a pas de titre déclaré

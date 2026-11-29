@@ -1,0 +1,44 @@
+# Fixture : Traditionnel
+song:
+  properties:
+    titles:
+      title:
+        - text: "Sur le pont d'Avignon"
+  lyrics:
+    verse:
+      - name: Refrain
+        lines:
+          - "Sur le pont d'Avignon"
+          - "L'on y danse, l'on y danse"
+          - "Sur le pont d'Avignon"
+          - "L'on y danse tous en rond"
+      - name: Couplet 1
+        lines:
+          - "Les beaux messieurs font comme ça"
+          - "Et puis encore comme ça"
+      - name: Refrain
+        lines:
+          - "Sur le pont d'Avignon"
+          - "L'on y danse, l'on y danse"
+          - "Sur le pont d'Avignon"
+          - "L'on y danse tous en rond"
+      - name: Couplet 2
+        lines:
+          - "Les belles dames font comme ça"
+          - "Et puis encore comme ça"
+      - name: Refrain
+        lines:
+          - "Sur le pont d'Avignon"
+          - "L'on y danse, l'on y danse"
+          - "Sur le pont d'Avignon"
+          - "L'on y danse tous en rond"
+      - name: Couplet 3
+        lines:
+          - "Les militaires font comme ça"
+          - "Et puis encore comme ça"
+      - name: Refrain
+        lines:
+          - "Sur le pont d'Avignon"
+          - "L'on y danse, l'on y danse"
+          - "Sur le pont d'Avignon"
+          - "L'on y danse tous en rond"

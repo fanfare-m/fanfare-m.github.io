@@ -1,0 +1,43 @@
+# Fixture : Traditionnel
+song:
+  properties:
+    titles:
+      title:
+        - text: "Il était un petit navire"
+  lyrics:
+    verse:
+      - name: Couplet 1
+        lines:
+          - "Il était un petit navire"
+          - "Il était un petit navire"
+          - "Qui n'avait ja-ja-jamais navigué"
+          - "Qui n'avait ja-ja-jamais navigué"
+          - "Ohé ! Ohé !"
+      - name: Couplet 2
+        lines:
+          - "Il entreprit un long voyage"
+          - "Il entreprit un long voyage"
+          - "Sur la mer Mé-Mé-Méditerranée"
+          - "Sur la mer Mé-Mé-Méditerranée"
+          - "Ohé ! Ohé !"
+      - name: Couplet 3
+        lines:
+          - "Au bout de cinq à six semaines"
+          - "Au bout de cinq à six semaines"
+          - "Les vivres vin-vin-vinrent à manquer"
+          - "Les vivres vin-vin-vinrent à manquer"
+          - "Ohé ! Ohé !"
+      - name: Couplet 4
+        lines:
+          - "On tira à la courte paille"
+          - "On tira à la courte paille"
+          - "Pour savoir qui-qui-qui serait mangé"
+          - "Pour savoir qui-qui-qui serait mangé"
+          - "Ohé ! Ohé !"
+      - name: Couplet 5
+        lines:
+          - "Le sort tomba sur le plus jeune"
+          - "Le sort tomba sur le plus jeune"
+          - "C'est donc lui qui-qui-qui fut désigné"
+          - "C'est donc lui qui-qui-qui fut désigné"
+          - "Ohé ! Ohé !"

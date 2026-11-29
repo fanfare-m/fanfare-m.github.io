@@ -1,0 +1,1 @@
+Dossier sans paroles.yml : il doit apparaître sur l'accueil sans lien.

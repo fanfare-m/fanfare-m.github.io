@@ -1,0 +1,44 @@
+# Fixture : Traditionnel
+song:
+  properties:
+    titles:
+      title:
+        - text: "Aux marches du palais"
+  lyrics:
+    verse:
+      - name: Couplet 1
+        lines:
+          - "Aux marches du palais"
+          - "Y a une si belle fille, lon la"
+          - "Aux marches du palais"
+          - "Y a une si belle fille"
+      - name: Couplet 2
+        lines:
+          - "Elle a tant d'amoureux"
+          - "Qu'elle ne sait lequel prendre, lon la"
+          - "Elle a tant d'amoureux"
+          - "Qu'elle ne sait lequel prendre"
+      - name: Couplet 3
+        lines:
+          - "C'est un p'tit cordonnier"
+          - "Qu'a eu la préférence, lon la"
+          - "C'est un p'tit cordonnier"
+          - "Qu'a eu la préférence"
+      - name: Couplet 4
+        lines:
+          - "C'est en la lui chaussant"
+          - "Qu'il lui fit sa demande, lon la"
+          - "C'est en la lui chaussant"
+          - "Qu'il lui fit sa demande"
+      - name: Couplet 5
+        lines:
+          - "La belle, si tu voulais"
+          - "Nous dormirions ensemble, lon la"
+          - "La belle, si tu voulais"
+          - "Nous dormirions ensemble"
+      - name: Couplet 6
+        lines:
+          - "Dans un grand lit carré"
+          - "Couvert de toile blanche, lon la"
+          - "Dans un grand lit carré"
+          - "Couvert de toile blanche"

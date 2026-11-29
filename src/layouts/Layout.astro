@@ -5,14 +5,58 @@ const { titre } = Astro.props;
 <html lang="fr">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{titre}</title>
-    <style>
-      body { font-family: sans-serif; max-width: 42em; margin: 2em auto; padding: 0 1em; line-height: 1.5; }
-      a { color: #06c; }
-      .couplet { margin: 1.2em 0; }
-      .nom { font-weight: bold; text-transform: uppercase; font-size: .85em; color: #666; }
+    <style is:global>
+      *, *::before, *::after { box-sizing: border-box; }
+      * { margin: 0; }
+      html { -webkit-text-size-adjust: 100%; color-scheme: light dark; touch-action: pan-x pan-y; }
+      body { font-family: system-ui, sans-serif; line-height: 1.5; max-width: 40rem; margin-inline: auto; padding: 1rem; background: Canvas; color: CanvasText; }
+      h1 { font-size: 1.5rem; line-height: 1.2; margin-block: 1rem; }
+      ul { padding-left: 1.25rem; }
+      li { padding-block: .25rem; }
+      body { font-size: var(--taille, 1.125rem); }
+      a { padding-block: .25rem; display: inline-block; }
+
+      /* Paroles : une ligne vide entre strophes, retrait suspendu si un vers passe à la ligne */
+      .paroles { display: flex; flex-direction: column; gap: 1.5em; }
+      .strophe span { display: block; }
+      .vers { padding-left: 1em; text-indent: -1em; }
+      .refrain { font-weight: bold; }
+      .refrain .nom { font-style: italic; }
+      .fin { margin-top: 3em; padding-top: 1em; border-top: 1px solid color-mix(in srgb, CanvasText 20%, transparent); }
+      .fin h1 { font-size: 1.25em; margin-block: 0 .5rem; }
     </style>
+    <script is:inline>
+      // Pincer à deux doigts : change la taille du texte (qui se réajuste à la largeur)
+      // au lieu de zoomer la page. Taille mémorisée sur l'appareil.
+      (() => {
+        const racine = document.documentElement;
+        const appliquer = px => racine.style.setProperty("--taille", px + "px");
+        try { const t = localStorage.getItem("taille-texte"); if (t) appliquer(+t); } catch {}
+        let depart = null;
+        const ecart = t => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
+        document.addEventListener("touchstart", e => {
+          if (e.touches.length !== 2) return;
+          depart = { ecart: ecart(e.touches), taille: parseFloat(getComputedStyle(document.body).fontSize) };
+        }, { passive: true });
+        document.addEventListener("touchmove", e => {
+          if (!depart || e.touches.length !== 2) return;
+          e.preventDefault();
+          const position = scrollY / Math.max(1, racine.scrollHeight);
+          const taille = Math.min(48, Math.max(12, depart.taille * ecart(e.touches) / depart.ecart));
+          appliquer(taille.toFixed(1));
+          scrollTo(0, position * racine.scrollHeight);
+        }, { passive: false });
+        document.addEventListener("touchend", e => {
+          if (!depart || e.touches.length >= 2) return;
+          try { localStorage.setItem("taille-texte", parseFloat(racine.style.getPropertyValue("--taille"))); } catch {}
+          depart = null;
+        });
+        // Safari iOS : empêcher le zoom natif pendant le geste
+        document.addEventListener("gesturestart", e => e.preventDefault());
+      })();
+    </script>
   </head>
   <body>
     <slot />

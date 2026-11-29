@@ -3,6 +3,8 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
+    "dev:fixtures": "CONTENU_DIR=fixtures/contenu astro dev",
+    "build:fixtures": "CONTENU_DIR=fixtures/contenu astro build",
     "build": "astro build",
     "preview": "astro preview"
   },

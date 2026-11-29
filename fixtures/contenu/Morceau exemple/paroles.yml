@@ -1,0 +1,21 @@
+# Fixture de développement : structure attendue par src/pages/[slug].astro
+song:
+  properties:
+    titles:
+      title:
+        - text: Morceau exemple
+  lyrics:
+    verse:
+      - name: Couplet 1
+        lines:
+          - Première ligne du premier couplet
+          - Deuxième ligne du premier couplet
+          - Troisième ligne du premier couplet
+      - name: Refrain
+        lines:
+          - Une ligne de refrain
+          - Et une autre pour le refrain
+      - name: Couplet 2
+        lines:
+          - Première ligne du second couplet
+          - Deuxième ligne du second couplet

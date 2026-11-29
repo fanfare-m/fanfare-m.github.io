@@ -1,0 +1,30 @@
+# Fixture : Jean-Pierre Claris de Florian (1784), domaine public
+song:
+  properties:
+    titles:
+      title:
+        - text: "Plaisir d'amour"
+  lyrics:
+    verse:
+      - name: Refrain
+        lines:
+          - "Plaisir d'amour ne dure qu'un moment"
+          - "Chagrin d'amour dure toute la vie"
+      - name: Couplet 1
+        lines:
+          - "J'ai tout quitté pour l'ingrate Sylvie"
+          - "Elle me quitte et prend un autre amant"
+      - name: Refrain
+        lines:
+          - "Plaisir d'amour ne dure qu'un moment"
+          - "Chagrin d'amour dure toute la vie"
+      - name: Couplet 2
+        lines:
+          - "Tant que cette eau coulera doucement"
+          - "Vers ce ruisseau qui borde la prairie"
+          - "Je t'aimerai, me répétait Sylvie"
+          - "L'eau coule encore, elle a changé pourtant"
+      - name: Refrain
+        lines:
+          - "Plaisir d'amour ne dure qu'un moment"
+          - "Chagrin d'amour dure toute la vie"

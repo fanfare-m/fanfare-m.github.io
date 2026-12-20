@@ -18,7 +18,9 @@ concurrency:
 
 env:
   RCLONE_VERSION: v1.76.1
-  DRIVE_FOLDER_ID: 1SDVqatgTJ34EhDo2yTRFiOzPwVOPwptz
+  # ID du dossier Drive partagé avec le compte de service : variable du dépôt
+  # (Settings → Secrets and variables → Actions → Variables).
+  DRIVE_FOLDER_ID: ${{ vars.GDRIVE_FOLDER_ID }}
 
 jobs:
   build:
@@ -43,12 +45,16 @@ jobs:
 
       - name: Synchro Google Drive → contenu/
         run: |
+          if [ -z "$DRIVE_FOLDER_ID" ] || [ -z "$RCLONE_CONFIG_GDRIVE_SERVICE_ACCOUNT_CREDENTIALS" ]; then
+            echo "::error::Variable GDRIVE_FOLDER_ID ou secret GDRIVE_SERVICE_ACCOUNT manquant."
+            exit 1
+          fi
           rclone sync gdrive: ./contenu --drive-root-folder-id "$DRIVE_FOLDER_ID"
         env:
+          # Compte de service Google (lecture seule) : pas de jeton qui expire.
           RCLONE_CONFIG_GDRIVE_TYPE: drive
-          RCLONE_CONFIG_GDRIVE_CLIENT_ID: ${{ secrets.GDRIVE_CLIENT_ID }}
-          RCLONE_CONFIG_GDRIVE_CLIENT_SECRET: ${{ secrets.GDRIVE_CLIENT_SECRET }}
-          RCLONE_CONFIG_GDRIVE_TOKEN: ${{ secrets.GDRIVE_TOKEN }}
+          RCLONE_CONFIG_GDRIVE_SCOPE: drive.readonly
+          RCLONE_CONFIG_GDRIVE_SERVICE_ACCOUNT_CREDENTIALS: ${{ secrets.GDRIVE_SERVICE_ACCOUNT }}
 
       # Garde-fou : ne jamais publier un site vide si la synchro a mal tourné.
       - name: Vérifier le contenu synchronisé

@@ -6,7 +6,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 const DIST = "dist";
-const BASE = "/fanfare-m/";
+const BASE = "/"; // site servi à la racine (cf. astro.config.mjs)
 const sortie = process.argv[2] ?? "apercu.html";
 
 const pages = [{ id: "accueil", fichier: path.join(DIST, "index.html") }];
@@ -23,7 +23,7 @@ function ancre(nom) {
 function reecrire(html) {
   return html.replace(/href="([^"]*)"/g, (m, href) => {
     if (href === BASE) return 'href="#accueil"';
-    if (href.startsWith(BASE)) {
+    if (href.startsWith(BASE) && !href.startsWith("//")) {
       const nom = decodeURIComponent(href.slice(BASE.length).replace(/\/$/, ""));
       return `href="#${ancre(nom)}"`;
     }

@@ -17,7 +17,8 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  RCLONE_VERSION: v1.76.1
+  # Pas de nom en RCLONE_* : rclone lit les variables RCLONE_* comme des options.
+  VERSION_RCLONE: v1.76.1
   # ID du dossier Drive partagé avec le compte de service : variable du dépôt
   # (Settings → Secrets and variables → Actions → Variables).
   DRIVE_FOLDER_ID: ${{ vars.GDRIVE_FOLDER_ID }}
@@ -32,15 +33,15 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - name: Installer rclone ${{ env.RCLONE_VERSION }}
+      - name: Installer rclone ${{ env.VERSION_RCLONE }}
         run: |
-          base="https://downloads.rclone.org/$RCLONE_VERSION"
-          zip="rclone-$RCLONE_VERSION-linux-amd64.zip"
+          base="https://downloads.rclone.org/$VERSION_RCLONE"
+          zip="rclone-$VERSION_RCLONE-linux-amd64.zip"
           curl -fsSLO "$base/$zip"
           curl -fsSL "$base/SHA256SUMS" | grep " $zip\$" | sha256sum -c -
           unzip -q "$zip"
-          sudo install -m 755 "rclone-$RCLONE_VERSION-linux-amd64/rclone" /usr/local/bin/rclone
-          rm -rf "$zip" "rclone-$RCLONE_VERSION-linux-amd64"
+          sudo install -m 755 "rclone-$VERSION_RCLONE-linux-amd64/rclone" /usr/local/bin/rclone
+          rm -rf "$zip" "rclone-$VERSION_RCLONE-linux-amd64"
           rclone version
 
       - name: Synchro Google Drive → contenu/

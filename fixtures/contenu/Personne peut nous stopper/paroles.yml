@@ -1,0 +1,16 @@
+# Fixture : Planète Boom Boom ; encore protégé par le droit d'auteur
+song:
+  properties:
+    titles:
+      title:
+        - text: "Personne peut nous stopper"
+  lyrics:
+    verse:
+      - name: Couplet
+        lines:
+          - "On va venir vous chercher, dans vos chateaux perchés,"
+          - "et on va vous faire payer tout l'blé qu'vous nous volez"
+      - name: Refrain
+        lines:
+          - "Personne peut nous stopper,"
+          - "même pas la maréchaussée"

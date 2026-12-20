@@ -12,7 +12,7 @@
     "preview": "astro preview"
   },
   "dependencies": {
-    "astro": "^4.0.0",
+    "astro": "^7.5.2",
     "yaml": "^2.3.0"
   }
 }

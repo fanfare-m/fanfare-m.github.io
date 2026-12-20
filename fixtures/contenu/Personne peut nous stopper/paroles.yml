@@ -1,0 +1,15 @@
+song:
+  properties:
+    titles:
+      title:
+        - text: "Personne peut nous stopper"
+  lyrics:
+    verse:
+      - name: Couplet 1
+        lines:
+          - "On va venir vous chercher, dans vos chateaux perchés,"
+          - "et on va vous faire payer tout l'blé qu'vous nous volez"
+      - name: Couplet 2
+        lines:
+          - "Personne peut nous stopper,"
+          - "même pas la maréchaussée"

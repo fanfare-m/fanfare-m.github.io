@@ -1,41 +1,132 @@
 # .github/workflows/sync-deploy.yml
+# Synchro Google Drive → build Astro → déploiement GitHub Pages.
 name: sync-deploy
 on:
   schedule:
     - cron: "0 */6 * * *"   # synchro Drive toutes les 6 h
-  workflow_dispatch:          # déclenchement manuel
+  workflow_dispatch:          # déclenchement manuel (déploie toujours)
   push:
     branches: [main]
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
+
+# Un seul déploiement à la fois ; on n'interrompt pas un déploiement en cours.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+env:
+  RCLONE_VERSION: v1.76.1
+  # ID du dossier Drive partagé avec le compte de service : variable du dépôt
+  # (Settings → Secrets and variables → Actions → Variables).
+  DRIVE_FOLDER_ID: ${{ vars.GDRIVE_FOLDER_ID }}
 
 jobs:
-  build-deploy:
+  build:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      deployer: ${{ steps.changement.outputs.deployer }}
+      cle: ${{ steps.empreinte.outputs.cle }}
     steps:
-      - uses: actions/checkout@v4
-      
-      - name: Install rclone
-        run: curl https://rclone.org/install.sh | sudo bash
-      
-      - name: Sync Google Drive → contenu/
-        run: |
-          rclone sync gdrive: ./contenu --drive-root-folder-id 1SDVqatgTJ34EhDo2yTRFiOzPwVOPwptz
-        env:
-          RCLONE_CONFIG_GDRIVE_TYPE: drive
-          RCLONE_CONFIG_GDRIVE_CLIENT_ID: ${{ secrets.GDRIVE_CLIENT_ID }}
-          RCLONE_CONFIG_GDRIVE_CLIENT_SECRET: ${{ secrets.GDRIVE_CLIENT_SECRET }}
-          RCLONE_CONFIG_GDRIVE_TOKEN: ${{ secrets.GDRIVE_TOKEN }}
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-node@v4
+      - name: Installer rclone ${{ env.RCLONE_VERSION }}
+        run: |
+          base="https://downloads.rclone.org/$RCLONE_VERSION"
+          zip="rclone-$RCLONE_VERSION-linux-amd64.zip"
+          curl -fsSLO "$base/$zip"
+          curl -fsSL "$base/SHA256SUMS" | grep " $zip\$" | sha256sum -c -
+          unzip -q "$zip"
+          sudo install -m 755 "rclone-$RCLONE_VERSION-linux-amd64/rclone" /usr/local/bin/rclone
+          rm -rf "$zip" "rclone-$RCLONE_VERSION-linux-amd64"
+          rclone version
+
+      - name: Synchro Google Drive → contenu/
+        run: |
+          if [ -z "$DRIVE_FOLDER_ID" ] || [ -z "$RCLONE_CONFIG_GDRIVE_SERVICE_ACCOUNT_CREDENTIALS" ]; then
+            echo "::error::Variable GDRIVE_FOLDER_ID ou secret GDRIVE_SERVICE_ACCOUNT manquant."
+            exit 1
+          fi
+          rclone sync gdrive: ./contenu --drive-root-folder-id "$DRIVE_FOLDER_ID"
+        env:
+          # Compte de service Google (lecture seule) : pas de jeton qui expire.
+          RCLONE_CONFIG_GDRIVE_TYPE: drive
+          RCLONE_CONFIG_GDRIVE_SCOPE: drive.readonly
+          RCLONE_CONFIG_GDRIVE_SERVICE_ACCOUNT_CREDENTIALS: ${{ secrets.GDRIVE_SERVICE_ACCOUNT }}
+
+      # Garde-fou : ne jamais publier un site vide si la synchro a mal tourné.
+      - name: Vérifier le contenu synchronisé
+        run: |
+          n=$(find contenu -mindepth 2 -maxdepth 2 -name paroles.yml | wc -l)
+          echo "$n morceaux trouvés"
+          if [ "$n" -eq 0 ]; then
+            echo "::error::Aucun paroles.yml dans contenu/ : synchro Drive vide ou en échec, déploiement annulé."
+            exit 1
+          fi
+
+      # Empreinte = commit + contenu Drive. Déjà déployée → on saute (runs planifiés seulement).
+      - name: Empreinte du contenu
+        id: empreinte
+        run: |
+          h=$(cd contenu && find . -type f -print0 | sort -z | xargs -0 sha256sum | sha256sum | cut -c1-16)
+          echo "cle=deploye-${GITHUB_SHA}-${h}" >> "$GITHUB_OUTPUT"
+
+      - name: Déjà déployé ?
+        if: github.event_name == 'schedule'
+        id: deja
+        uses: actions/cache/restore@v6
+        with:
+          path: .deploye
+          key: ${{ steps.empreinte.outputs.cle }}
+          lookup-only: true
+
+      - name: Décision
+        id: changement
+        run: |
+          if [ "${{ steps.deja.outputs.cache-hit }}" = "true" ]; then
+            echo "Rien de nouveau depuis le dernier déploiement."
+            echo "deployer=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "deployer=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/setup-node@v7
+        if: steps.changement.outputs.deployer == 'true'
         with:
           node-version-file: .nvmrc
-      - run: npm install && npm run build
+          cache: npm
 
-      - uses: actions/upload-pages-artifact@v3
+      - if: steps.changement.outputs.deployer == 'true'
+        run: npm ci
+
+      - if: steps.changement.outputs.deployer == 'true'
+        run: npm run build
+
+      - uses: actions/upload-pages-artifact@v5
+        if: steps.changement.outputs.deployer == 'true'
         with:
           path: dist
-      - uses: actions/deploy-pages@v4
+
+  deploy:
+    needs: build
+    if: needs.build.outputs.deployer == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploiement.outputs.page_url }}
+    steps:
+      - id: deploiement
+        uses: actions/deploy-pages@v5
+
+      # Marqueur pour que les runs planifiés suivants sautent si rien n'a changé.
+      - run: mkdir -p .deploye && date -u > .deploye/date
+      - uses: actions/cache/save@v6
+        with:
+          path: .deploye
+          key: ${{ needs.build.outputs.cle }}
